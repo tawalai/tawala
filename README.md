@@ -27,14 +27,26 @@ pip install tawala-gov
 After installation, you can import and use the client:
 
 ```python
-from tawala import Client
+import os
+from tawala import TawalaClient
 
-# Initialize the client with your credentials
-client = Client(api_key="your-api-key")
+client = TawalaClient(api_key=os.environ["TAWALA_API_KEY"])
 
 # Example: List AI models
 models = client.models.list()
 ```
+
+API keys must have the permissions required by the backend. Model and system
+detail requests and partial updates require a backend version that supports
+`GET /ai-portfolio/models/{id}`, `GET /ai-portfolio/systems/{id}`, and partial
+`PUT` updates. Deploy those backend changes before relying on these methods.
+Updates omit fields not explicitly set; explicitly passing `None` sends JSON
+`null`. For system model associations, `models=None` leaves the association
+unchanged and `models=[]` removes all associations.
+
+Risk definitions can be created with `RiskCreate` and updated with `RiskUpdate`
+from `tawala.types.risk`. HTTP status retries are limited to GET requests; do
+not blindly retry a failed write whose outcome may be unknown.
 
 ## Examples
 

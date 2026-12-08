@@ -21,4 +21,4 @@ class User(BaseModel):
     email: str
     created_at: datetime
     name: Optional[str]
-    role: Optional[str]
+    role: Optional[str] = None

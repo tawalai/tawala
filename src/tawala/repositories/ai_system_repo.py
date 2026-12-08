@@ -98,5 +98,5 @@ class AISystemRepository:
         if self.logger:
             self.logger.debug("PUT /ai-portfolio/systems/{id}")
         
-        response = self.http.put(f"/ai-portfolio/systems/{id}", json=self.__objectify(data))
+        response = self.http.put(f"/ai-portfolio/systems/{id}", json=data.model_dump(mode="json", exclude_unset=True))
         return AISystemRead.model_validate(response)

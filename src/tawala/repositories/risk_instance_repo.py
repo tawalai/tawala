@@ -97,5 +97,5 @@ class RiskInstanceRepository:
         if self.logger:
             self.logger.debug(f"PUT /risks/instances/{id}")
         
-        response = self.http.put(f"/risks/instances/{id}", json=data)
+        response = self.http.put(f"/risks/instances/{id}", json=data.model_dump(mode="json", exclude_unset=True))
         return RiskInstanceRead.model_validate(response)

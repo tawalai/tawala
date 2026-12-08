@@ -74,7 +74,7 @@ class AISystemUpdate(BaseModel):
     eu_ai_act_risk_class: Optional[str] = None
     human_oversight_description: Optional[str] = None
     
-    models: Optional[List[UUID]] 
+    models: Optional[List[UUID]] = None
 
 
 class AISystemRead(BaseModel):

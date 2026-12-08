@@ -37,7 +37,7 @@ class HttpClient:
             total=3,  # max retries
             backoff_factor=0.5,  # exponential backoff
             status_forcelist=[429, 500, 502, 503, 504],
-            allowed_methods=["GET", "POST"],
+            allowed_methods=["GET"],
         )
         
         adapter = requests.adapters.HTTPAdapter(max_retries=retry_strategy)
@@ -132,7 +132,7 @@ class HttpClient:
         except requests.exceptions.Timeout as exc:
             raise TawalaTimeoutError(f"POST {self.base_url + path} request timed out") from exc
         except requests.exceptions.ConnectionError as exc:
-            raise TawalaAPIError(f"GET {self.base_url + path} request failed: {exc}") from exc
+            raise TawalaAPIError(f"POST {self.base_url + path} request failed: {exc}") from exc
         
         try:
             response.raise_for_status()
@@ -153,3 +153,38 @@ class HttpClient:
             return response.json()
         except ValueError as exc:
             raise ValueError(f"POST {response.url} returned invalid JSON: {exc}") from exc
+
+    def put(self, path, json=None):
+        """Update a resource and return the JSON response."""
+        if self.logger:
+            self.logger.debug(f"PUT {self.base_url + path}")
+
+        try:
+            response = self.session.put(
+                self.base_url + path,
+                headers=self._headers(),
+                timeout=self.timeout,
+                json=json,
+            )
+        except requests.exceptions.Timeout as exc:
+            raise TawalaTimeoutError(f"PUT {self.base_url + path} request timed out") from exc
+        except requests.exceptions.ConnectionError as exc:
+            raise TawalaAPIError(f"PUT {self.base_url + path} request failed: {exc}") from exc
+
+        try:
+            response.raise_for_status()
+        except requests.HTTPError as exc:
+            if response.status_code == 401:
+                raise TawalaAuthenticationError(
+                    f"Authentication failed: {response.text}",
+                    status_code=response.status_code,
+                ) from exc
+            raise TawalaAPIError(
+                f"PUT API {response.url} request failed with status {response.status_code}: {response.text}",
+                status_code=response.status_code,
+            ) from exc
+
+        try:
+            return response.json()
+        except ValueError as exc:
+            raise ValueError(f"PUT {response.url} returned invalid JSON: {exc}") from exc

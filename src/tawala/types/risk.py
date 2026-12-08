@@ -2,9 +2,28 @@
 
 Defines Pydantic models for risk data.
 """
+from uuid import UUID
+
 from pydantic import BaseModel
 
-class Risk(BaseModel):
+
+class RiskCreate(BaseModel):
+    """Fields accepted when creating a risk."""
+
+    title: str
+    category_id: UUID | None = None
+    description: str | None = None
+
+
+class RiskUpdate(BaseModel):
+    """Fields accepted when updating a risk."""
+
+    title: str | None = None
+    category_id: UUID | None = None
+    description: str | None = None
+
+
+class Risk(RiskCreate):
     """Schema for a risk.
     
     Attributes:
@@ -13,5 +32,3 @@ class Risk(BaseModel):
         description: Detailed description of the risk.
     """
     id: str
-    title: str
-    description: str

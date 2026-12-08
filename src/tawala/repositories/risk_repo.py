@@ -2,7 +2,7 @@
 
 Provides the RiskRepository class for CRUD operations on risks.
 """
-from tawala.types.risk import Risk
+from tawala.types.risk import Risk, RiskCreate, RiskUpdate
 from tawala.utils.http import HttpClient
 
 
@@ -39,11 +39,11 @@ class RiskRepository:
         response = self.http.get("/risks")
         return [Risk.model_validate(model) for model in response]
 
-    def create(self, data: Risk) -> Risk:
+    def create(self, data: RiskCreate) -> Risk:
         """Create a new risk.
         
         Args:
-            data: Risk object with risk details.
+            data: RiskCreate object with risk details.
             
         Returns:
             Risk object with the created risk.
@@ -52,7 +52,7 @@ class RiskRepository:
         if self.logger:
             self.logger.debug("POST /risks")
         
-        response = self.http.post("/risks", json=data)
+        response = self.http.post("/risks", json=data.model_dump(mode="json", exclude={"id"}))
         return Risk.model_validate(response)
     
     def get(self, id: str) -> Risk:
@@ -71,7 +71,7 @@ class RiskRepository:
         response = self.http.get(f"/risks/{id}")
         return Risk.model_validate(response)
     
-    def update(self, id: str, data) -> Risk:
+    def update(self, id: str, data: RiskUpdate | Risk | dict) -> Risk:
         """Update an existing risk.
         
         Args:
@@ -85,5 +85,11 @@ class RiskRepository:
         if self.logger:
             self.logger.debug(f"PUT /risks/{id}")
         
-        response = self.http.put(f"/risks/{id}", json=data)
+        payload = data if isinstance(data, dict) else data.model_dump(
+            mode="json", exclude={"id"}, exclude_unset=True,
+        )
+        response = self.http.put(
+            f"/risks/{id}",
+            json=payload,
+        )
         return Risk.model_validate(response)

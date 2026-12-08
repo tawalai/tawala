@@ -98,5 +98,5 @@ class AIModelRepository:
         if self.logger:
             self.logger.debug(f"PUT /ai-portfolio/models/{id}")
         
-        response = self.http.put(f"/ai-portfolio/models/{id}", json=self.__objectify(data))
+        response = self.http.put(f"/ai-portfolio/models/{id}", json=data.model_dump(mode="json", exclude_unset=True))
         return AIModelRead.model_validate(response)
