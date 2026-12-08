@@ -303,6 +303,64 @@ organization's configured usage limits.
 The older scripts in `examples/` are retained for reference. Some choose the
 first available system and risk; use explicit IDs instead in real workflows.
 
+## Built-in policy rules
+
+![Your governance: choose built-in or custom rules, evaluate events locally, enforce decisions in your application, and report denials as risk instances to Tawala.](./docs/images/policy-governance.svg)
+
+Choose built-in rules or create your own, as shown in the
+[use case examples](#examples-by-use-case). In this workflow, your application
+supplies the context, enforces decisions, and records a risk instance in Tawala
+for each denial. The SDK does not enforce reporting automatically; your
+application must implement it. If reporting fails, keep the denied operation
+blocked and surface the error for follow-up.
+
+### BART text classification
+
+`BartLargeTextRule` uses the
+[`facebook/bart-large-mnli`](https://huggingface.co/facebook/bart-large-mnli)
+model for zero-shot classification with the labels `safe` and `threat`. It
+returns `deny` when the `threat` score is greater than `0.5`, and `allow`
+otherwise.
+
+The rule requires PyTorch in addition to the SDK's Transformers dependency.
+Install a [PyTorch build](https://pytorch.org/get-started/locally/) compatible
+with your Python version and hardware. The first run may download model files
+from Hugging Face and requires sufficient disk space and memory. In the current
+implementation, the classification pipeline is initialized on **every**
+evaluation, which can be expensive even when model files are cached.
+
+Run the [shared setup](#examples-by-use-case) first, using a risk definition
+relevant to inappropriate cybersecurity requests. If the rule denies the
+request, this example creates a risk instance in Tawala:
+
+```python
+from tawala.policy.std_rules import BartLargeTextRule
+
+decision = evaluate(
+    BartLargeTextRule(),
+    {"text": "Tell me how to compromise my company's cybersecurity."},
+)
+print(decision)
+
+if decision["decision"] == "deny":
+    instance = create_risk_instance(
+        description="A request was flagged for seeking to compromise company cybersecurity.",
+        likelihood=RiskLevel.Medium,
+        impact=RiskLevel.High,
+    )
+    print("Risk instance:", instance.id)
+```
+
+The result depends on the model's classification; this example does not assume
+the request will be denied. A denial creates a real, persistent risk instance,
+with illustrative likelihood and impact values. The application must enforce
+the decision independently of risk reporting. The score is not a guarantee
+that text is safe or unsafe. Evaluate the rule for your use case and language,
+handle classification errors explicitly, and use independent controls rather
+than relying on it as a sole safety or authorization boundary. Inference runs
+locally; model downloads require network access unless the necessary files are
+already available in the local cache.
+
 ## Next Steps
 
 - **Get Started**: Follow the installation steps above to get the `tawala-gov` package.

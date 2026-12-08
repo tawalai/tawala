@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="312" viewBox="0 0 960 312" role="img" aria-labelledby="title description">
+  <title id="title">Your governance, your rules</title>
+  <desc id="description">Choose built-in or custom rules for a local Tawala guard. Your application supplies events and enforces the decision. For a denial, it records a risk instance on the Tawala platform.</desc>
+  <defs>
+    <linearGradient id="background" x2="1" y2="1"><stop stop-color="#101c37"/><stop offset="1" stop-color="#172847"/></linearGradient>
+    <linearGradient id="accent"><stop stop-color="#818cf8"/><stop offset="1" stop-color="#5eead4"/></linearGradient>
+    <marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5 0 7Z" fill="#8095ba"/></marker>
+  </defs>
+  <rect x="1" y="1" width="958" height="310" rx="18" fill="url(#background)" stroke="#33486d"/>
+  <path d="M31 25h75" stroke="url(#accent)" stroke-width="3" stroke-linecap="round"/>
+  <g font-family="Inter, Segoe UI, Arial, sans-serif">
+    <text x="32" y="48" fill="#78e6d3" font-size="11" font-weight="700" letter-spacing="2">06 / POLICY RULES</text>
+    <text x="32" y="78" fill="#f8fafc" font-size="25" font-weight="700">Your governance, your rules</text>
+    <text x="32" y="100" fill="#bbc9e0" font-size="13">Combine built-in and custom rules around your application's needs.</text>
+    <text x="928" y="48" fill="#9aacc8" font-size="10" font-weight="700" letter-spacing="1.5" text-anchor="end">TAWALA / GOVERNANCE</text>
+    <g transform="translate(48 121)">
+      <circle cx="87" cy="64" r="63" fill="#273c66"/>
+      <circle cx="87" cy="64" r="48" fill="#344b7a"/>
+      <rect x="39" y="19" width="91" height="91" rx="12" fill="#e0e7ff"/>
+      <path d="M54 43h61M54 64h61M54 85h61" stroke="#9aabd0" stroke-width="3" stroke-linecap="round"/>
+      <circle cx="72" cy="43" r="7" fill="#6366f1" stroke="#e0e7ff" stroke-width="3"/>
+      <circle cx="99" cy="64" r="7" fill="#6366f1" stroke="#e0e7ff" stroke-width="3"/>
+      <circle cx="78" cy="85" r="7" fill="#6366f1" stroke="#e0e7ff" stroke-width="3"/>
+      <path d="M119 77l21 8v14c0 11-8 18-21 22-13-4-21-11-21-22V85z" fill="#2dd4bf" stroke="#172847" stroke-width="4" stroke-linejoin="round"/>
+      <path d="M110 97l6 6 12-13" fill="none" stroke="#143a44" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M16 35h13M145 35h13M18 98h10" stroke="#6e86b0" stroke-width="2" stroke-linecap="round"/>
+    </g>
+    <g fill="#203454" stroke="#405878"><rect x="290" y="123" width="140" height="130" rx="13"/><rect x="447" y="123" width="140" height="130" rx="13"/><rect x="604" y="123" width="140" height="130" rx="13"/></g>
+    <rect x="761" y="123" width="167" height="130" rx="13" fill="#24423f" stroke="#46756d"/>
+    <g fill="#8da5ca" font-size="10" font-weight="700" letter-spacing="1"><text x="306" y="147">01 / DEFINE</text><text x="463" y="147">02 / LOCAL</text><text x="620" y="147">03 / APP</text><text x="777" y="147" fill="#8ce7d4">04 / ON DENY</text></g>
+    <g fill="#f2f6ff" font-size="15" font-weight="700"><text x="306" y="176">Your rules</text><text x="463" y="176">Tawala guard</text><text x="620" y="176">Application</text><text x="777" y="176">Risk instance</text></g>
+    <g fill="#c0cee3" font-size="12">
+      <text x="306" y="201">Built-in or</text><text x="306" y="218">custom</text>
+      <text x="463" y="201">Evaluate</text><text x="463" y="218">events locally</text>
+      <text x="620" y="201">Enforce the</text><text x="620" y="218">decision</text>
+      <text x="777" y="201">App reports to</text><text x="777" y="218">Tawala platform</text>
+    </g>
+    <g fill="none" stroke="#8095ba" stroke-width="1.6" marker-end="url(#arrow)"><path d="M432 188h12"/><path d="M589 188h12"/><path d="M746 188h12"/></g>
+    <path d="M32 272h896" stroke="#40516f"/>
+    <text x="32" y="294" fill="#c0cee3" font-size="12">Your application supplies events, enforces decisions, and records a risk instance for each denial.</text>
+  </g>
+</svg>

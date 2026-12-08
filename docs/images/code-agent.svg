@@ -1,20 +1,47 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="960" height="190" viewBox="0 0 960 190" role="img" aria-labelledby="title description">
-  <title id="title">Code agent governance</title>
-  <desc id="description">A code agent proposes a change. The application supplies review status to a local Tawala guard. If denied, the application records a risk instance in Tawala.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="312" viewBox="0 0 960 312" role="img" aria-labelledby="title description">
+  <title id="title">Governance for code agents</title>
+  <desc id="description">A code agent proposes a change. The application supplies human review status to a local Tawala guard. If denied, the application enforces the decision and records a risk instance in Tawala.</desc>
   <defs>
-    <marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0 L7 3.5 L0 7Z" fill="#75849a"/></marker>
+    <linearGradient id="background" x2="1" y2="1"><stop stop-color="#101c37"/><stop offset="1" stop-color="#172847"/></linearGradient>
+    <linearGradient id="accent"><stop stop-color="#818cf8"/><stop offset="1" stop-color="#5eead4"/></linearGradient>
+    <marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5 0 7Z" fill="#8095ba"/></marker>
   </defs>
-  <rect x="1" y="1" width="958" height="188" rx="14" fill="#f8fafc" stroke="#dbe4ee"/>
-  <g font-family="Arial, sans-serif">
-    <text x="24" y="30" fill="#0f172a" font-size="18" font-weight="700">Code generation</text>
-    <text x="24" y="49" fill="#475569" font-size="12">Review evidence supports a local governance decision</text>
-    <g fill="#e8f1ff" stroke="#b8d0f7"><rect x="24" y="66" width="196" height="64" rx="9"/><rect x="255" y="66" width="196" height="64" rx="9"/></g>
-    <rect x="486" y="66" width="196" height="64" rx="9" fill="#ecfdf5" stroke="#a7e4c5"/>
-    <rect x="717" y="66" width="196" height="64" rx="9" fill="#fff5e8" stroke="#f6d2a4"/>
-    <g fill="#1e293b" font-size="14" font-weight="700"><text x="38" y="90">Code agent</text><text x="269" y="90">Application</text><text x="500" y="90">Tawala guard</text><text x="731" y="90">Tawala platform</text></g>
-    <g fill="#475569" font-size="12"><text x="38" y="111">Proposed change</text><text x="269" y="111">Human review status</text><text x="500" y="111">Evaluate the status</text><text x="731" y="111">Create risk instance</text></g>
-    <g stroke="#75849a" stroke-width="2" marker-end="url(#arrow)"><path d="M223 98H249"/><path d="M454 98H480"/><path d="M685 98H711"/></g>
-    <text x="686" y="82" fill="#9a3412" font-size="10" font-weight="700">DENY</text>
-    <text x="24" y="161" fill="#475569" font-size="12">The application enforces the decision; the event and risk values are illustrative.</text>
+  <rect x="1" y="1" width="958" height="310" rx="18" fill="url(#background)" stroke="#33486d"/>
+  <path d="M31 25h75" stroke="url(#accent)" stroke-width="3" stroke-linecap="round"/>
+  <g font-family="Inter, Segoe UI, Arial, sans-serif">
+    <text x="32" y="48" fill="#78e6d3" font-size="11" font-weight="700" letter-spacing="2">01 / CODE AGENTS</text>
+    <text x="32" y="78" fill="#f8fafc" font-size="25" font-weight="700">Code with a review gate</text>
+    <text x="32" y="100" fill="#bbc9e0" font-size="13">Turn an unreviewed proposal into a traceable governance event.</text>
+    <text x="928" y="48" fill="#9aacc8" font-size="10" font-weight="700" letter-spacing="1.5" text-anchor="end">TAWALA / GOVERNANCE</text>
+    <g transform="translate(48 121)">
+      <circle cx="87" cy="64" r="63" fill="#273c66"/>
+      <circle cx="87" cy="64" r="48" fill="#344b7a"/>
+      <rect x="44" y="20" width="80" height="89" rx="8" fill="#f3f6ff"/>
+      <rect x="44" y="20" width="80" height="20" rx="8" fill="#c7d2fe"/>
+      <path d="M44 34h80v6H44z" fill="#c7d2fe"/>
+      <circle cx="53" cy="30" r="2" fill="#6366f1"/><circle cx="60" cy="30" r="2" fill="#818cf8"/><circle cx="67" cy="30" r="2" fill="#a5b4fc"/>
+      <path d="M59 57l-7 6 7 6m14-12 7 6-7 6m-5-16-5 20" fill="none" stroke="#6366f1" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M54 83h52M54 91h34" stroke="#b3c0d8" stroke-width="3" stroke-linecap="round"/>
+      <circle cx="123" cy="95" r="21" fill="#2dd4bf" stroke="#172847" stroke-width="4"/>
+      <path d="M113 95l7 7 13-15" fill="none" stroke="#102638" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M15 34h15M142 32h14M21 98h10" stroke="#6e86b0" stroke-width="2" stroke-linecap="round"/>
+    </g>
+    <g fill="#203454" stroke="#405878"><rect x="290" y="123" width="140" height="130" rx="13"/><rect x="447" y="123" width="140" height="130" rx="13"/><rect x="604" y="123" width="140" height="130" rx="13"/></g>
+    <rect x="761" y="123" width="167" height="130" rx="13" fill="#24423f" stroke="#46756d"/>
+    <g fill="#8da5ca" font-size="10" font-weight="700" letter-spacing="1">
+      <text x="306" y="147">01 / EVENT</text><text x="463" y="147">02 / APP</text><text x="620" y="147">03 / LOCAL</text><text x="777" y="147" fill="#8ce7d4">04 / ON DENY</text>
+    </g>
+    <g fill="#f2f6ff" font-size="15" font-weight="700">
+      <text x="306" y="176">Code agent</text><text x="463" y="176">Application</text><text x="620" y="176">Tawala guard</text><text x="777" y="176">Risk instance</text>
+    </g>
+    <g fill="#c0cee3" font-size="12">
+      <text x="306" y="201">Proposed</text><text x="306" y="218">change</text>
+      <text x="463" y="201">Human review</text><text x="463" y="218">status</text>
+      <text x="620" y="201">Evaluate</text><text x="620" y="218">review status</text>
+      <text x="777" y="201">App reports to</text><text x="777" y="218">Tawala platform</text>
+    </g>
+    <g fill="none" stroke="#8095ba" stroke-width="1.6" marker-end="url(#arrow)"><path d="M432 188h12"/><path d="M589 188h12"/><path d="M746 188h12"/></g>
+    <path d="M32 272h896" stroke="#40516f"/>
+    <text x="32" y="294" fill="#c0cee3" font-size="12">The application enforces the decision; the event and risk values are illustrative.</text>
   </g>
 </svg>
