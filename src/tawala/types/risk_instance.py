@@ -51,11 +51,13 @@ class RiskInstanceCreate(RiskInstanceBase):
         reviewed_at: When the risk was last reviewed.
         risk_id: ID of the associated risk.
         ai_system_id: ID of the associated AI system.
+        description: Context specific to this risk instance.
         owner_id: ID of the risk owner.
         collaborators: List of collaborator user IDs.
     """
     risk_id: UUID
     ai_system_id: UUID
+    description: Optional[str] = None
     owner_id: UUID = None
 
     collaborators: Optional[List[UUID]] = None

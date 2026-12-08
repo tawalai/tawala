@@ -6,7 +6,7 @@ Official Tawala SDK and platform connector. Provides secure APIs, data models, a
 
 ## Description
 
-Tawala https://www.tawala.ai/ is a comprehensive platform for AI governance and risk management. This Python SDK serves as the official client library, enabling developers to programmatically interact with the Tawala platform. It offers secure APIs for managing AI models, systems, risk instances, treatments, and more, ensuring compliance and governance in AI deployments.
+Tawala https://www.tawala.ai/ is a platform for AI governance and risk management. This Python SDK provides a client for AI systems, models, risks, and risk instances, as well as a local policy engine. It supports governance workflows but does not by itself ensure regulatory compliance.
 
 Key features include:
 - Authentication and secure API access
@@ -47,18 +47,261 @@ unchanged and `models=[]` removes all associations.
 Risk definitions can be created with `RiskCreate` and updated with `RiskUpdate`
 from `tawala.types.risk`. HTTP status retries are limited to GET requests; do
 not blindly retry a failed write whose outcome may be unknown.
+Persisting a risk instance's `description` requires the matching backend
+update and database migration.
 
-## Examples
+## Examples by use case
 
-The `examples/` folder contains sample scripts to help you get started with common operations:
+These examples evaluate **simulated events** locally and create risk instances
+in Tawala when a rule denies an event. They do not call an LLM, retrieve
+documents, process images, operate a robot, or send messages between agents.
+Your application must obtain and verify event data, invoke the guard at the
+appropriate boundary, and enforce its decision. A local rule is not a
+substitute for authorization, human review, or a certified safety system. If
+evaluation fails, handle the error explicitly rather than treating it as allow.
 
-- `add_risk_instance.py`: Demonstrates how to create and add a new risk instance to the platform.
-- `list_models.py`: Shows how to retrieve and display a list of available AI models.
-- `custom_guard_rule.py`: Demonstrates how to implement a new rule and attach it to the Policy Engine. 
-- `standard_guard_rule.py`: Demonstrates how to implement a Policy Engine with a core Tawala rule. 
+Before running an example, configure these environment variables:
+
+- `TAWALA_API_KEY`: a key with `risks:create` permission.
+- `TAWALA_SYSTEM_ID`: UUID of an existing AI system in the key's organization.
+- `TAWALA_RISK_ID`: UUID of an existing, relevant risk definition in the same
+  organization. Choose a suitable system and risk for each scenario.
+- `TAWALA_HOST` (optional): API base URL; defaults to `https://platformapi.tawala.ai`.
+
+**Each simulated denial below creates a real, persistent risk instance.**
+Use a test environment and test data. Re-running an example can create
+duplicates and may trigger notifications or automatic assessments. Production
+integrations should implement a suitable deduplication and review process.
+Enforce the deny decision independently of reporting: an API error must not
+permit the denied operation.
+
+Run this shared setup first, then run a scenario in the same Python session.
+The guard and client write log files in the current working directory, which
+must be writable. Avoid debug logging for events containing sensitive data.
+
+```python
+import os
+from datetime import datetime, timedelta, timezone
+from uuid import UUID
+
+from tawala import TawalaClient
+from tawala.guard import TawalaGuard
+from tawala.policy.engine import PolicyEngine
+from tawala.policy.rule import Rule
+from tawala.types.enums import RiskLevel, RiskStatus
+from tawala.types.risk_instance import RiskInstanceCreate
+
+client = TawalaClient(
+    api_key=os.environ["TAWALA_API_KEY"],
+    base_url=os.environ.get("TAWALA_HOST", "https://platformapi.tawala.ai"),
+)
 
 
-Run these examples after installing the package to see the SDK in action.
+def evaluate(rule, event):
+    engine = PolicyEngine()
+    engine.add_rule(rule)
+    return TawalaGuard(engine).evaluate(event)
+
+
+def create_risk_instance(*, description, likelihood, impact, due_date=None):
+    return client.risk_instances.create(
+        RiskInstanceCreate(
+            ai_system_id=UUID(os.environ["TAWALA_SYSTEM_ID"]),
+            risk_id=UUID(os.environ["TAWALA_RISK_ID"]),
+            description=description,
+            status=RiskStatus.Identified,
+            likelihood=likelihood,
+            impact=impact,
+            due_date=due_date,
+        )
+    )
+```
+
+For each scenario, the application must select an existing risk definition
+relevant to the event. The instance links that definition to the AI system;
+the descriptions below add context specific to each instance. Do not include
+secrets or unnecessary personal data. The rule's reason is not included
+automatically. Likelihood, impact, and deadlines are illustrative inputs, not
+assessments inferred from an event. A qualified owner must assess them for the
+actual deployment. Automatic risk assessments currently use the risk
+definition's description, not this instance description.
+Treatment priority is a separate treatment field and is not currently exposed
+through a treatment repository in this SDK; it is not an instance severity.
+
+### LLM agents writing code
+
+![Code agent: review status is evaluated by the Tawala guard; a denial can create a risk instance.](./docs/images/code-agent.svg)
+
+Require human review before an application accepts a generated change. The
+application is responsible for determining whether the actual change was
+reviewed; the example does not inspect or execute code.
+
+```python
+class CodeReviewRule(Rule):
+    def apply(self, context):
+        if context["human_reviewed"] is not True:
+            return {"decision": "deny", "reason": "Human review required"}
+        return {"decision": "allow"}
+
+
+decision = evaluate(CodeReviewRule(), {"human_reviewed": False})
+if decision["decision"] == "deny":
+    print("Denied:", decision["reason"])
+    instance = create_risk_instance(
+        description="A code agent proposed a change that has not been reviewed by a person.",
+        likelihood=RiskLevel.Medium,
+        impact=RiskLevel.High,
+        due_date=datetime.now(timezone.utc) + timedelta(days=7),
+    )
+    print("Risk instance:", instance.id)
+```
+
+### LLM agents using company documentation
+
+![Company documentation: an access-control result is evaluated by the Tawala guard; a denial can create a risk instance.](./docs/images/company-documentation.svg)
+
+Check an authorization result supplied by the application's access-control
+layer before using a retrieved document. Tawala does not authenticate the
+requester or determine whether the document is accessible.
+
+```python
+class DocumentAccessRule(Rule):
+    def apply(self, context):
+        if context["access_authorized"] is not True:
+            return {"decision": "deny", "reason": "Document access not authorized"}
+        return {"decision": "allow"}
+
+
+decision = evaluate(DocumentAccessRule(), {"access_authorized": False})
+if decision["decision"] == "deny":
+    print("Denied:", decision["reason"])
+    instance = create_risk_instance(
+        description="The application reported an unauthorized request for a company document.",
+        likelihood=RiskLevel.Low,
+        impact=RiskLevel.High,
+        due_date=datetime.now(timezone.utc) + timedelta(days=2),
+    )
+    print("Risk instance:", instance.id)
+```
+
+### Collaborative robotics
+
+![Collaborative robotics: a work-area signal is evaluated for risk reporting; robot safety remains independent.](./docs/images/collaborative-robotics.svg)
+
+Flag an application workflow for review when its perception system reports a
+person in the work area. This is **not a safety function**: detection, safety
+interlocks, stopping, and robot control must remain in independent, appropriate
+safety systems. Do not rely on the SDK or this example to protect people.
+
+```python
+class RobotWorkAreaRule(Rule):
+    def apply(self, context):
+        if context["person_in_work_area"] is not False:
+            return {"decision": "deny", "reason": "Work area requires review"}
+        return {"decision": "allow"}
+
+
+decision = evaluate(RobotWorkAreaRule(), {"person_in_work_area": True})
+if decision["decision"] == "deny":
+    print("Denied:", decision["reason"])
+    instance = create_risk_instance(
+        description="The perception system reported a person in the robot's work area.",
+        likelihood=RiskLevel.Medium,
+        impact=RiskLevel.High,
+        due_date=datetime.now(timezone.utc) + timedelta(days=1),
+    )
+    print("Risk instance:", instance.id)
+```
+
+### Industrial vision: quality control and pick and place
+
+![Industrial vision: a confidence score is evaluated by the Tawala guard; a denial can create a risk instance.](./docs/images/industrial-vision.svg)
+
+Flag a simulated inspection or object-detection result when its reported
+confidence is below an illustrative threshold. The threshold is not a
+validated acceptance criterion; the application must validate its own models,
+measurements, and operational procedures.
+
+```python
+import math
+
+
+class VisionReviewRule(Rule):
+    def apply(self, context):
+        confidence = context["confidence"]
+        if (
+            isinstance(confidence, bool)
+            or not isinstance(confidence, (int, float))
+            or not math.isfinite(confidence)
+            or not 0 <= confidence <= 1
+            or confidence < 0.95
+        ):
+            return {"decision": "deny", "reason": "Vision result requires review"}
+        return {"decision": "allow"}
+
+
+decision = evaluate(VisionReviewRule(), {"confidence": 0.80})
+if decision["decision"] == "deny":
+    print("Denied:", decision["reason"])
+    instance = create_risk_instance(
+        description="The industrial vision result had confidence 0.80, below the example threshold.",
+        likelihood=RiskLevel.High,
+        impact=RiskLevel.Medium,
+    )
+    print("Risk instance:", instance.id)
+```
+
+### Agents communicating with other agents
+
+![Multi-agent communication: destination approval is evaluated by the Tawala guard; a denial can create a risk instance.](./docs/images/multi-agent.svg)
+
+Require the application to approve a destination before a message is passed to
+another agent. The SDK does not identify agents, authorize destinations, or
+deliver messages.
+
+```python
+class AgentDestinationRule(Rule):
+    def apply(self, context):
+        if context["destination_approved"] is not True:
+            return {"decision": "deny", "reason": "Agent destination not approved"}
+        return {"decision": "allow"}
+
+
+decision = evaluate(AgentDestinationRule(), {"destination_approved": False})
+if decision["decision"] == "deny":
+    print("Denied:", decision["reason"])
+    instance = create_risk_instance(
+        description="An agent proposed a message to a destination not approved by the application.",
+        likelihood=RiskLevel.Medium,
+        impact=RiskLevel.Medium,
+    )
+    print("Risk instance:", instance.id)
+```
+
+### Creating a risk definition
+
+If an appropriate risk definition does not exist, an authorized user can create
+one separately. Run this once, review the definition, and configure its ID as
+`TAWALA_RISK_ID` before running the relevant scenario:
+
+```python
+from tawala.types.risk import RiskCreate
+
+definition = client.risks.create(
+    RiskCreate(
+        title="Unreviewed AI-generated code",
+        description="A generated code change is accepted without human review.",
+    )
+)
+print("Risk definition:", definition.id)
+```
+
+Creating a definition is also a persistent operation; do not repeat it for
+every event. This example requires platform access and is subject to the
+organization's configured usage limits.
+
+The older scripts in `examples/` are retained for reference. Some choose the
+first available system and risk; use explicit IDs instead in real workflows.
 
 ## Next Steps
 

@@ -1,6 +1,6 @@
 import unittest
 from unittest.mock import Mock
-from uuid import uuid4
+from uuid import UUID, uuid4
 
 import requests
 
@@ -11,7 +11,7 @@ from tawala.repositories.risk_repo import RiskRepository
 from tawala.types.ai_model import AIModelUpdate
 from tawala.types.ai_system import AISystemUpdate
 from tawala.types.risk import Risk, RiskCreate, RiskUpdate
-from tawala.types.risk_instance import RiskInstanceUpdate
+from tawala.types.risk_instance import RiskInstanceCreate, RiskInstanceUpdate
 from tawala.utils.config import Config
 from tawala.utils.exceptions import TawalaAPIError, TawalaAuthenticationError, TawalaTimeoutError
 from tawala.utils.http import HttpClient
@@ -99,6 +99,17 @@ class BackendContractTests(unittest.TestCase):
         self.http.get.return_value = self.system
         AISystemRepository(self.http).get(self.id)
         self.http.get.assert_called_with(f"/ai-portfolio/systems/{self.id}")
+
+    def test_create_instance_sends_description(self):
+        self.http.post.return_value = {**self.instance, "description": "Unreviewed change."}
+        data = RiskInstanceCreate(
+            risk_id=UUID(self.instance["risk_id"]),
+            ai_system_id=UUID(self.instance["ai_system_id"]),
+            description="Unreviewed change.",
+        )
+        result = RiskInstanceRepository(self.http).create(data)
+        self.assertEqual(self.http.post.call_args.kwargs["json"]["description"], "Unreviewed change.")
+        self.assertEqual(result.description, "Unreviewed change.")
 
 
 class HttpContractTests(unittest.TestCase):

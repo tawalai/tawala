@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="190" viewBox="0 0 960 190" role="img" aria-labelledby="title description">
+  <title id="title">Collaborative robotics governance</title>
+  <desc id="description">A perception system reports whether a person is in the work area. A local Tawala guard evaluates the report and may record a risk. Independent safety systems control the robot.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0 L7 3.5 L0 7Z" fill="#75849a"/></marker>
+  </defs>
+  <rect x="1" y="1" width="958" height="188" rx="14" fill="#f8fafc" stroke="#dbe4ee"/>
+  <g font-family="Arial, sans-serif">
+    <text x="24" y="30" fill="#0f172a" font-size="18" font-weight="700">Collaborative robotics</text>
+    <text x="24" y="49" fill="#475569" font-size="12">Record a simulated work-area concern for review</text>
+    <g fill="#e8f1ff" stroke="#b8d0f7"><rect x="24" y="66" width="196" height="64" rx="9"/><rect x="255" y="66" width="196" height="64" rx="9"/></g>
+    <rect x="486" y="66" width="196" height="64" rx="9" fill="#ecfdf5" stroke="#a7e4c5"/>
+    <rect x="717" y="66" width="196" height="64" rx="9" fill="#fff5e8" stroke="#f6d2a4"/>
+    <g fill="#1e293b" font-size="14" font-weight="700"><text x="38" y="90">Vision system</text><text x="269" y="90">Application</text><text x="500" y="90">Tawala guard</text><text x="731" y="90">Tawala platform</text></g>
+    <g fill="#475569" font-size="12"><text x="38" y="111">Perception output</text><text x="269" y="111">Work-area signal</text><text x="500" y="111">Evaluate the signal</text><text x="731" y="111">Create risk instance</text></g>
+    <g stroke="#75849a" stroke-width="2" marker-end="url(#arrow)"><path d="M223 98H249"/><path d="M454 98H480"/><path d="M685 98H711"/></g>
+    <text x="686" y="82" fill="#9a3412" font-size="10" font-weight="700">DENY</text>
+    <text x="24" y="161" fill="#9a3412" font-size="12" font-weight="700">Not a safety function. Independent safety systems control the robot.</text>
+  </g>
+</svg>
