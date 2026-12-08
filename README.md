@@ -1,4 +1,5 @@
-![Tawala Logo](./tawala_logo.svg)
+<!-- Image URLs are pinned to a public commit for PyPI; update them when the images change. -->
+![Tawala Logo](https://raw.githubusercontent.com/tawalai/tawala/43e064ccb7e9e1a138f3b3965d9a65436c87787d/tawala_logo.svg)
 
 # Tawala AI SDK
 
@@ -15,6 +16,8 @@ Key features include:
 - Utility functions for HTTP communication
 
 ## Installation
+
+Requires Python 3.11 or later.
 
 Use the official command ([PyPi](https://pypi.org/project/tawala-gov/) channel):
 
@@ -130,7 +133,7 @@ through a treatment repository in this SDK; it is not an instance severity.
 
 ### LLM agents writing code
 
-![Code agent: review status is evaluated by the Tawala guard; a denial can create a risk instance.](./docs/images/code-agent.svg)
+![Code agent: review status is evaluated by the Tawala guard; a denial can create a risk instance.](https://raw.githubusercontent.com/tawalai/tawala/43e064ccb7e9e1a138f3b3965d9a65436c87787d/docs/images/code-agent.svg)
 
 Require human review before an application accepts a generated change. The
 application is responsible for determining whether the actual change was
@@ -158,7 +161,7 @@ if decision["decision"] == "deny":
 
 ### LLM agents using company documentation
 
-![Company documentation: an access-control result is evaluated by the Tawala guard; a denial can create a risk instance.](./docs/images/company-documentation.svg)
+![Company documentation: an access-control result is evaluated by the Tawala guard; a denial can create a risk instance.](https://raw.githubusercontent.com/tawalai/tawala/43e064ccb7e9e1a138f3b3965d9a65436c87787d/docs/images/company-documentation.svg)
 
 Check an authorization result supplied by the application's access-control
 layer before using a retrieved document. Tawala does not authenticate the
@@ -186,7 +189,7 @@ if decision["decision"] == "deny":
 
 ### Collaborative robotics
 
-![Collaborative robotics: a work-area signal is evaluated for risk reporting; robot safety remains independent.](./docs/images/collaborative-robotics.svg)
+![Collaborative robotics: a work-area signal is evaluated for risk reporting; robot safety remains independent.](https://raw.githubusercontent.com/tawalai/tawala/43e064ccb7e9e1a138f3b3965d9a65436c87787d/docs/images/collaborative-robotics.svg)
 
 Flag an application workflow for review when its perception system reports a
 person in the work area. This is **not a safety function**: detection, safety
@@ -215,7 +218,7 @@ if decision["decision"] == "deny":
 
 ### Industrial vision: quality control and pick and place
 
-![Industrial vision: a confidence score is evaluated by the Tawala guard; a denial can create a risk instance.](./docs/images/industrial-vision.svg)
+![Industrial vision: a confidence score is evaluated by the Tawala guard; a denial can create a risk instance.](https://raw.githubusercontent.com/tawalai/tawala/43e064ccb7e9e1a138f3b3965d9a65436c87787d/docs/images/industrial-vision.svg)
 
 Flag a simulated inspection or object-detection result when its reported
 confidence is below an illustrative threshold. The threshold is not a
@@ -253,7 +256,7 @@ if decision["decision"] == "deny":
 
 ### Agents communicating with other agents
 
-![Multi-agent communication: destination approval is evaluated by the Tawala guard; a denial can create a risk instance.](./docs/images/multi-agent.svg)
+![Multi-agent communication: destination approval is evaluated by the Tawala guard; a denial can create a risk instance.](https://raw.githubusercontent.com/tawalai/tawala/43e064ccb7e9e1a138f3b3965d9a65436c87787d/docs/images/multi-agent.svg)
 
 Require the application to approve a destination before a message is passed to
 another agent. The SDK does not identify agents, authorize destinations, or
@@ -305,7 +308,7 @@ first available system and risk; use explicit IDs instead in real workflows.
 
 ## Built-in policy rules
 
-![Your governance: choose built-in or custom rules, evaluate events locally, enforce decisions in your application, and report denials as risk instances to Tawala.](./docs/images/policy-governance.svg)
+![Your governance: choose built-in or custom rules, evaluate events locally, enforce decisions in your application, and report denials as risk instances to Tawala.](https://raw.githubusercontent.com/tawalai/tawala/43e064ccb7e9e1a138f3b3965d9a65436c87787d/docs/images/policy-governance.svg)
 
 Choose built-in rules or create your own, as shown in the
 [use case examples](#examples-by-use-case). In this workflow, your application

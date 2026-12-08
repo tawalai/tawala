@@ -6,11 +6,10 @@ authors = [
   { name = "Tawala dev team", email = "info@tawala.ai" }
 ]
 readme = "README.md"
-requires-python = ">=3.10"
+requires-python = ">=3.11"
 dependencies = [
   "requests",
   "pydantic",
-  "hatch>=1.16.5",
   "transformers>=5.5.4",
   "urllib3>=2.6.3",
 ]
@@ -19,7 +18,6 @@ license = { file = "LICENSE.md" }
 classifiers = [
   "Intended Audience :: Developers",
   "Programming Language :: Python :: 3",
-  "Programming Language :: Python :: 3.10",
   "Programming Language :: Python :: 3.11",
   "Programming Language :: Python :: 3.12",
   "Operating System :: OS Independent",
