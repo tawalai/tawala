@@ -1,4 +1,14 @@
-# Chengelog
+# Changelog
+
+## v1.0.0
+
+* Require Python 3.11 or later.
+* Align SDK models, risk instance descriptions, and partial updates with the
+  corresponding backend API.
+* Add model and system detail operations and limit HTTP status retries to GET.
+* Expand governance examples and illustrations, including a built-in BART rule
+  example.
+* Remove Hatch from runtime dependencies.
 
 ## v0.1.2
 
